@@ -12,7 +12,7 @@
     "publisher": "Splunk",
     "license": "Copyright (c) 2025 Splunk Inc.",
     "app_version": "1.0.0",
-    "utctime_updated": "2025-09-17T19:16:46.678789Z",
+    "utctime_updated": "2025-09-25T07:01:04.548982Z",
     "package_name": "phantom_umbrellav2",
     "main_module": "umbrellav2_connector.py",
     "min_phantom_version": "6.4.0",
