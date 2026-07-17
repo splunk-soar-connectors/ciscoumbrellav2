@@ -531,7 +531,10 @@ class UmbrellaV2Connector(BaseConnector):
 
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        list_id = param["list_id"]
+        try:
+            list_id = int(param["list_id"])
+        except (TypeError, ValueError):
+            return action_result.set_status(phantom.APP_ERROR, "Parameter 'list_id' must be an integer")
         search_value = param.get("search_value", "")
         limit = param.get("limit")
 
