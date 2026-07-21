@@ -1,7 +1,7 @@
 # Cisco Umbrella v2
 
 Publisher: Splunk <br>
-Connector Version: 1.0.0 <br>
+Connector Version: 1.0.1 <br>
 Product Vendor: Cisco <br>
 Product Name: Umbrella <br>
 Minimum Product Version: 6.4.0
