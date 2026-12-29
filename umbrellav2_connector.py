@@ -16,19 +16,20 @@
 import json
 import time
 
-# Third-party imports
-import requests
-from bs4 import BeautifulSoup
-from requests.auth import HTTPBasicAuth
+import encryption_helper
 
 # Phantom App imports
 import phantom.app as phantom
+
+# Third-party imports
+import requests
+from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
+from requests.auth import HTTPBasicAuth
 
 # Local imports
 import umbrellav2_consts as consts
-import encryption_helper
 
 
 class RetVal(tuple):
@@ -94,7 +95,7 @@ class UmbrellaV2Connector(BaseConnector):
         except Exception:
             self.debug_print("Error occurred while retrieving exception information")
 
-        return "Error Code: {0}. Error Message: {1}".format(error_code, error_msg)
+        return f"Error Code: {error_code}. Error Message: {error_msg}"
 
     def _make_rest_call(
         self,
@@ -155,7 +156,7 @@ class UmbrellaV2Connector(BaseConnector):
             return RetVal(
                 action_result.set_status(
                     phantom.APP_ERROR,
-                    "Error Connecting to server. Details: {0}".format(error_message),
+                    f"Error Connecting to server. Details: {error_message}",
                 ),
                 None,
             )
@@ -243,7 +244,7 @@ class UmbrellaV2Connector(BaseConnector):
         except Exception:
             error_text = "Cannot parse error details"
 
-        message = "Status Code: {0}. Data from server:\n{1}\n".format(status_code, error_text)
+        message = f"Status Code: {status_code}. Data from server:\n{error_text}\n"
 
         message = message.replace("{", "{{").replace("}", "}}")
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
@@ -256,7 +257,7 @@ class UmbrellaV2Connector(BaseConnector):
             return RetVal(
                 action_result.set_status(
                     phantom.APP_ERROR,
-                    "Unable to parse JSON response. Error: {0}".format(str(e)),
+                    f"Unable to parse JSON response. Error: {e!s}",
                 ),
                 None,
             )
