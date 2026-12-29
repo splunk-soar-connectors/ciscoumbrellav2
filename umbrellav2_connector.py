@@ -124,9 +124,7 @@ class UmbrellaV2Connector(BaseConnector):
             request_func = getattr(requests, method.lower())
         except AttributeError:
             return RetVal(
-                action_result.set_status(
-                    phantom.APP_ERROR, f"Invalid HTTP method: {method}"
-                ),
+                action_result.set_status(phantom.APP_ERROR, f"Invalid HTTP method: {method}"),
                 None,
             )
 
@@ -193,9 +191,7 @@ class UmbrellaV2Connector(BaseConnector):
         self._state["access_token"] = self._access_token
         self._state["token_expiry_time"] = self._token_expiry_time
 
-        return action_result.set_status(
-            phantom.APP_SUCCESS, "Successfully fetched access token"
-        )
+        return action_result.set_status(phantom.APP_SUCCESS, "Successfully fetched access token")
 
     def encrypt_state(self, encrypt_var, token_name):
         """Handle encryption of token.
@@ -247,9 +243,7 @@ class UmbrellaV2Connector(BaseConnector):
         except Exception:
             error_text = "Cannot parse error details"
 
-        message = "Status Code: {0}. Data from server:\n{1}\n".format(
-            status_code, error_text
-        )
+        message = "Status Code: {0}. Data from server:\n{1}\n".format(status_code, error_text)
 
         message = message.replace("{", "{{").replace("}", "}}")
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
@@ -303,8 +297,10 @@ class UmbrellaV2Connector(BaseConnector):
             return self._process_empty_response(r, action_result)
 
         # everything else is actually an error at this point
-        message = "Can't process response from server. Status Code: {0} Data from server: {1}".format(
-            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        message = (
+            "Can't process response from server. Status Code: {0} Data from server: {1}".format(
+                r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+            )
         )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
@@ -350,9 +346,7 @@ class UmbrellaV2Connector(BaseConnector):
         ret_val, resp_json = self._make_rest_call(url, action_result, **call_kwargs)
 
         # Handle token expiration with retry
-        if phantom.is_fail(ret_val) and self._is_token_error(
-            action_result.get_message()
-        ):
+        if phantom.is_fail(ret_val) and self._is_token_error(action_result.get_message()):
             self.save_progress("Token expired, generating new token")
             ret_val = self._get_token(action_result)
             if phantom.is_fail(ret_val):
@@ -393,9 +387,7 @@ class UmbrellaV2Connector(BaseConnector):
         ]
 
         error_lower = error_message.lower()
-        return any(
-            indicator.lower() in error_lower for indicator in token_error_indicators
-        )
+        return any(indicator.lower() in error_lower for indicator in token_error_indicators)
 
     def _handle_test_connectivity(self, param):
         # Add an action result object to self (BaseConnector) to represent the action for this param
@@ -474,9 +466,7 @@ class UmbrellaV2Connector(BaseConnector):
             return action_result.set_status(phantom.APP_ERROR, error_msg), []
 
         if response.get("status", {}).get("code") != 200:
-            return action_result.set_status(
-                phantom.APP_ERROR, response.get("error", error_msg)
-            ), []
+            return action_result.set_status(phantom.APP_ERROR, response.get("error", error_msg)), []
 
         data = list(response.get("data", []))
         total_items = response.get("meta", {}).get("total", 0)
@@ -600,9 +590,7 @@ class UmbrellaV2Connector(BaseConnector):
             action_function = action_mapping[action_id]
             return action_function(param)
         else:
-            return self.set_status(
-                phantom.APP_ERROR, f"Unsupported action: {action_id}"
-            )
+            return self.set_status(phantom.APP_ERROR, f"Unsupported action: {action_id}")
 
     def _reset_state(self):
         self._state = {"app_version": self.get_app_json().get("app_version")}
@@ -621,9 +609,7 @@ class UmbrellaV2Connector(BaseConnector):
         if not isinstance(self._state, dict):
             self.debug_print("Resetting the state file with the default format")
             self._reset_state()
-            return self.set_status(
-                phantom.APP_ERROR, consts.UMBRELLA_STATE_FILE_CORRUPT_ERROR
-            )
+            return self.set_status(phantom.APP_ERROR, consts.UMBRELLA_STATE_FILE_CORRUPT_ERROR)
 
         # Validate required configuration
         self._api_key = config.get("api_key")
@@ -657,9 +643,7 @@ class UmbrellaV2Connector(BaseConnector):
 
         current_time = int(time.time())
         # Add buffer time to refresh token before it actually expires
-        return current_time >= (
-            self._token_expiry_time - consts.UMBRELLA_TOKEN_EXPIRY_BUFFER
-        )
+        return current_time >= (self._token_expiry_time - consts.UMBRELLA_TOKEN_EXPIRY_BUFFER)
 
     def _load_token_from_state(self):
         try:
@@ -678,9 +662,7 @@ class UmbrellaV2Connector(BaseConnector):
     def finalize(self):
         try:
             if self._access_token:
-                self._state["access_token"] = self.encrypt_state(
-                    self._access_token, "access"
-                )
+                self._state["access_token"] = self.encrypt_state(self._access_token, "access")
                 self._state["token_expiry_time"] = self._token_expiry_time
 
             self._state[consts.UMBRELLA_STATE_IS_ENCRYPTED] = True

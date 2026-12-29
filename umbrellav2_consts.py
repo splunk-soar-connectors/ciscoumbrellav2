@@ -19,8 +19,7 @@ OAUTH_TOKEN_URI = "/auth/v2/token"
 
 # Error Messages
 UMBRELLA_ERROR_MSG = (
-    "Unknown error occurred. Please check the asset configuration "
-    "and/or action parameters"
+    "Unknown error occurred. Please check the asset configuration and/or action parameters"
 )
 UMBRELLA_STATE_FILE_CORRUPT_ERROR = (
     "Error occurred while loading the state file due to its unexpected format. "
@@ -42,9 +41,7 @@ UMBRELLA_DECRYPTION_ERROR = "Error occurred while decrypting the state file"
 # API Base URL and Endpoints
 UMBRELLA_BASE_URL = "https://api.umbrella.com"
 UMBRELLA_POLICIES_DESTINATION_LISTS = "/policies/v2/destinationlists"
-UMBRELLA_POLICIES_DESTINATION_LIST_ID = (
-    "/policies/v2/destinationlists/{destinationListId}"
-)
+UMBRELLA_POLICIES_DESTINATION_LIST_ID = "/policies/v2/destinationlists/{destinationListId}"
 UMBRELLA_POLICIES_DESTINATION_LIST_DESTINATIONS = (
     "/policies/v2/destinationlists/{destinationListId}/destinations"
 )
