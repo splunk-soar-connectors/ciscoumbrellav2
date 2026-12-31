@@ -7,7 +7,7 @@
     "logo": "logo_umbrellav2.svg",
     "logo_dark": "logo_umbrellav2_dark.svg",
     "product_name": "Umbrella",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk",
     "license": "Copyright (c) 2025-2026 Splunk Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-07-21T05:01:59.614017Z",
     "package_name": "phantom_umbrellav2",
     "main_module": "umbrellav2_connector.py",
-    "min_phantom_version": "6.4.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
     "app_wizard_version": "1.0.0",
     "configuration": {
@@ -320,9 +320,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }

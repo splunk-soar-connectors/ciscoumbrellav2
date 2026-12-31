@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 1.0.1 <br>
 Product Vendor: Cisco <br>
 Product Name: Umbrella <br>
-Minimum Product Version: 6.4.0
+Minimum Product Version: 7.0.0
 
 The Umbrella API was released in September 2022, providing a user-friendly and secure platform that enables users to build on, extend, and integrate with Umbrella. It facilitates the creation of multiple cross-platform workflows aggregating our market-leading threat intelligence with other security solutions to expand security enforcement, broaden visibility, and automate incident response
 
